@@ -22,6 +22,12 @@
   "googleProfile": null,
   "instagram": null,
   "facebook": null,
-  "about": null,
-  "photos": []
+  "about": [
+    "My love for animals started long before I ever picked up a pair of grooming scissors. Growing up on a farm, I was always surrounded by animals and the simple joys of country life. From riding horses and spending my days outdoors to always having dogs by my side, animals were a huge part of my childhood. It truly shaped the love and compassion I have for them today.",
+    "As I grew older, I knew I wanted to turn that love into something meaningful. I spent time working in veterinary clinics, where I gained valuable experience and developed an even deeper appreciation for the care, patience and attention animals deserve.",
+    "My journey into grooming started with my own dogs. What began as something fun helped me discover how much joy it brought me, and I knew I wanted to turn this love into a passion of my own.",
+    "Today, I feel so lucky to do something I genuinely love. My goal is to make every furry friend feel comfortable, safe and loved while giving them the care and attention they deserve. To me, it’s about so much more than grooming. It’s about treating every dog like one of my own."
+  ],
+  "photos": [],
+  "groomerPhoto": null
 }

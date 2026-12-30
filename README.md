@@ -16,4 +16,8 @@ Formats: `hours` takes `{"days":"Tue to Fri","time":"9–5","schema":"Tu-Fr 09:0
 `assets/sample-pup.jpg` is an AI-made or AI-edited stand-in and is dropped as soon as `photos` is filled in.
 
 ## Logo
-`assets/logo.svg` and `assets/icon.svg` are the client's originals. `logo-wide*.svg` are the same artwork laid out sideways for the header (the phone one drops the tagline). `icon-96.png`, `apple-touch-icon.png`, `logo.png` and `share.png` are rendered from them. If the logo changes, regenerate all of these.
+`assets/logo.svg` and `assets/icon.svg` are the client's artwork, recoloured from red to baby blue at her request (the red originals are in git history at d2c85fd). `logo-wide*.svg` are the same artwork laid out sideways for the header (the phone one drops the tagline). `icon-96.png`, `apple-touch-icon.png`, `logo.png` and `share.png` are rendered from them. If the logo changes, regenerate all of these.
+
+## Colours
+Navy `#1e2d4c`; `--sky` is the baby blue of her business card, for panels; `--blue` is one step deeper in the same hue so bows, buttons and the logo show on white. Blue never carries white text.
+`about` is a list of paragraphs in Hannah's words; `groomerPhoto` is a file name in `assets/`.

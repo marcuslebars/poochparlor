@@ -16,5 +16,14 @@ export const single=[
 export const addons=[
  {id:'polish',name:'Nail painting',p:[5,5]},{id:'teeth',name:'Teeth brushing',p:[10,10]},{id:'gland',name:'Anal gland expression',p:[10,10]},
  {id:'shampoo',name:'Specialty shampoo',p:[5,5],note:'Oatmeal, whitening or antifungal/antibacterial'}];
+export const puppy={p:[50,60],includes:['Bath','Brush out','Nail trim','Ear clean, plucked if needed','Eye trim','Sanitary shave','Feet and pad trim']};
+export const cats=[
+ {id:'lion',name:'Lion cut',p:[60,90],includes:['Lion cut or body shave','Sanitary shave','Nails clipped','Ears cleaned']},
+ {id:'cattidy',name:'Tidy up',p:[50,75],includes:['Brushing and knot removal','Sanitary shave','Nail trim','Ear cleaning','Light trim and tidy']},
+ {id:'brush',name:'Brush out',p:[30,55],includes:['Brush out','Mats removed','Nails trimmed','Ears cleaned']}];
+// What Hannah needs to know before a visit. Shown on the site and offered as tick boxes in the estimator.
+export const know=[
+ {id:'health',name:'Health conditions',full:'Any health conditions or issues'},{id:'react',name:'Aggression or reactivity',full:'Aggression or reactivity'},
+ {id:'allergy',name:'Allergies or sensitivities',full:'Sensitivities or allergies'},{id:'nervous',name:'Nervous or fearful',full:'If they’re nervous or fearful'}];
 export const flea=20;
 export const money=([a,b])=>a===b?`$${a}`:`$${a}–${b}`;

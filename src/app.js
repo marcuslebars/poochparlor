@@ -12,22 +12,26 @@ if(f){
   const money=(a,b)=>a===b?`$${a}`:`$${a}–${b}`;
   let text='';
   const draw=()=>{
-    const lbs=+$('#lbs').value, size=P.sizes.find(s=>s.max===null||lbs<=s.max), mode=f.elements.mode.value, solo=mode==='single';
+    const lbs=+$('#lbs').value, size=P.sizes.find(s=>s.max===null||lbs<=s.max), mode=f.elements.mode.value, solo=mode==='single', pup=mode==='puppy', cat=mode==='cat', dog=mode==='full'||mode==='tidy';
     $('#lbsOut').textContent=(lbs>=130?'130+':lbs)+' lbs';$('#lbs').setAttribute('aria-valuetext',`${lbs} pounds, ${size.name}`);
-    $('#adds').hidden=solo;$('#singles').hidden=!solo;$('#weight').hidden=solo;
-    const list=solo?P.single:P.addons, got=list.filter(x=>$(`#${solo?'s':'a'}-${x.id}`).checked);
-    let lo=solo?0:size[mode][0], hi=solo?0:size[mode][1];
+    $('#adds').hidden=!dog;$('#singles').hidden=!solo;$('#weight').hidden=!dog;$('#cats').hidden=!cat;
+    const got=solo?P.single.filter(x=>$('#s-'+x.id).checked):dog?P.addons.filter(x=>$('#a-'+x.id).checked):[], kitty=P.cats.find(x=>x.id===f.elements.cat.value);
+    let [lo,hi]=dog?size[mode]:pup?P.puppy:cat?kitty.p:[0,0];
     for(const x of got){lo+=x.p[0];hi+=x.p[1]}
-    const fleas=$('#fleas').checked&&(got.length||!solo);if(fleas){lo+=P.flea;hi+=P.flea}
-    const what=solo?(got.length?got.map(x=>x.name).join(', '):''):`${mode==='full'?'Full groom':'Tidy up'}, ${size.name.toLowerCase()} dog (${lbs>=130?'130+':lbs} lbs)`+(got.length?', plus '+got.map(x=>x.name.toLowerCase()).join(', '):'');
+    // The flea charge is on the dog price list. Whether it covers puppies and cats is unconfirmed, so it's only mentioned there.
+    const ticks=$('#fleas').checked, fleas=ticks&&(dog||solo&&got.length);if(fleas){lo+=P.flea;hi+=P.flea}
+    const what=(solo?(got.length?got.map(x=>x.name).join(', '):''):pup?'Puppy introduction':cat?`Cat ${kitty.name.toLowerCase()}`:`${mode==='full'?'Full groom':'Tidy up'}, ${size.name.toLowerCase()} dog (${lbs>=130?'130+':lbs} lbs)`+(got.length?', plus '+got.map(x=>x.name.toLowerCase()).join(', '):''));
+    const notes=P.know.filter(x=>$('#k-'+x.id).checked).map(x=>x.name.toLowerCase());
     $('#price').textContent=what?money(lo,hi):'$0';
     $('#what').textContent=what?what+(fleas?', with the flea and tick charge':'')+'.':'Pick a service to see its price.';
-    text=what?`Hi Pooch Parlor! I'd like to book: ${what}${fleas?' (fleas or ticks present)':''}. Website estimate: ${money(lo,hi)}. My dog's name and breed: `:'';
+    $('#vary').textContent=(pup?'Prices vary with breed and temperament.':cat?'Cat services don’t include a bath.':'Coat condition and behaviour can raise the final price.')+(ticks&&(pup||cat)?' A flea and tick charge may apply.':'');
+    text=what?`Hi Pooch Parlor! I'd like to book: ${what}${ticks?' (fleas or ticks present)':''}. Website estimate: ${money(lo,hi)}.${notes.length?` Please note: ${notes.join(', ')}.`:''} My ${cat?'cat':pup?'puppy':'dog'}'s name and breed: `:'';
     $('#copy').disabled=!what;
     const sms=$('#sms');if(sms)sms.href=`sms:${sms.dataset.to}?&body=${encodeURIComponent(text)}`;
     const mail=$('#mail');if(mail)mail.href=`mailto:${mail.dataset.to}?subject=${encodeURIComponent('Grooming appointment')}&body=${encodeURIComponent(text)}`;
-    arts.forEach(a=>a.toggleAttribute('hidden',a.dataset.size!==size.id));
-    pic.style.setProperty('--h',Math.round(150+Math.min(lbs,130)*1.15)+'px');
+    const show=pup?'puppy':cat?(kitty.id==='lion'?'lion':'cat'):size.id;
+    arts.forEach(a=>a.toggleAttribute('hidden',a.dataset.size!==show));
+    pic.style.setProperty('--h',(pup||cat?230:Math.round(150+Math.min(lbs,130)*1.15))+'px');
     const has=(...i)=>got.some(x=>i.includes(x.id));
     pic.classList.toggle('fin',!solo);pic.classList.toggle('wash',has('shampoo','medicated'));pic.classList.toggle('shiny',has('teeth'));pic.classList.toggle('nails',has('polish'));
   };
