@@ -76,7 +76,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 dl{margin:0}dt{font-weight:650;margin-top:22px}dd{margin:4px 0 0}
 .faq details{border-top:1px solid var(--line)}.faq summary{cursor:pointer;padding:18px 0;font:23px/1.2 Gloock,serif}.faq details p{padding-bottom:22px}
 footer .row{overflow:hidden;gap:26px;padding-top:10px}footer .wallstrip{overflow:hidden;border-bottom:2px solid var(--ink)}footer .pup svg{height:104px;display:block}footer .pup.side svg{height:68px}
-footer .band{padding-block:40px;display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;background:#111;color:#fff}footer .band a{padding:8px 0;margin-right:22px;display:inline-block}
+footer .band{padding-block:40px;display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;background:#111;color:#fff}footer .band a{padding:8px 0;margin-right:22px;display:inline-block}footer .band{line-height:1.7}
 @media(max-width:860px){header .wrap{flex-wrap:wrap;gap:0 20px;padding-top:10px}header nav{order:3;width:100%;justify-content:space-between;gap:10px;font-size:15px}html{scroll-padding-top:124px}.est .wrap,.two,.head{grid-template-columns:minmax(0,1fr)}.regs{grid-template-columns:1fr 1fr;grid-template-rows:none}.regs figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:1/1.05}.head{align-items:start}}
 @media(max-width:600px){.logo{font-size:23px}.logo svg{width:32px}.pup svg{height:112px}.pup.side svg{height:72px}.pup.greyhound svg{height:102px}.row{gap:14px}.cols{columns:1}.page{grid-template-columns:minmax(0,1fr);gap:0}.page>div{padding-bottom:20px}.regs figure{min-height:220px}.regs figure svg{height:140px}.pic{min-height:300px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.pup:hover svg{transform:none}}
+.page .btn+.btn{margin-left:8px}@media(max-width:400px){.page .btn+.btn{margin:10px 0 0}}

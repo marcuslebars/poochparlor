@@ -2,7 +2,7 @@
 
 Static site with no dependencies. Railway builds the `Dockerfile` and serves it with Caddy.
 
-- `site.config.json`: town, phone, hours, address, booking link, story, photos. `null` shows as a yellow placeholder.
+- `site.config.json`: town, phone, hours, address, booking link, story, photos. `null` shows as a yellow placeholder. `town` is the headline search target (Midland); `locality` is where the shop is (Tiny).
 - `src/prices.mjs`: the price list. Pages, estimator and structured data all read it.
 - `src/areas.mjs`: the service area pages. Local dog rules in here need a recheck each spring.
 - `src/dogs.mjs`: original dog illustrations.

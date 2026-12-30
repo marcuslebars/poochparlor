@@ -25,6 +25,7 @@ if(f){
     text=what?`Hi Pooch Parlor! I'd like to book: ${what}${fleas?' (fleas or ticks present)':''}. Website estimate: ${money(lo,hi)}. My dog's name and breed: `:'';
     $('#copy').disabled=!what;
     const sms=$('#sms');if(sms)sms.href=`sms:${sms.dataset.to}?&body=${encodeURIComponent(text)}`;
+    const mail=$('#mail');if(mail)mail.href=`mailto:${mail.dataset.to}?subject=${encodeURIComponent('Grooming appointment')}&body=${encodeURIComponent(text)}`;
     arts.forEach(a=>a.toggleAttribute('hidden',a.dataset.size!==size.id));
     pic.style.setProperty('--h',Math.round(150+Math.min(lbs,130)*1.15)+'px');
     const has=(...i)=>got.some(x=>i.includes(x.id));
