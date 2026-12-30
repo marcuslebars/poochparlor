@@ -43,7 +43,7 @@ if(f){
 const pages=$$('[data-page]');
 if(pages.length){
   const go=()=>{const id=location.hash.slice(1)||'home', el=document.getElementById(id), pg=pages.find(p=>p.dataset.page===id)||el?.closest('[data-page]')||pages[0];
-    pages.forEach(p=>p.hidden=p!==pg);$$('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+pg.dataset.page));
+    pages.forEach(p=>p.hidden=p!==pg);$$('header nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+pg.dataset.page));
     if(el&&!el.dataset.page)el.scrollIntoView();else scrollTo(0,0)};
   addEventListener('hashchange',go);go();
 }

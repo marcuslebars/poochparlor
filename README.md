@@ -12,5 +12,5 @@ Static site with no dependencies. Railway builds the `Dockerfile` and serves it 
 To launch: fill in `site.config.json`, then set `LAUNCH=true` on the Railway service and redeploy.
 
 Formats: `hours` takes `{"days":"Tue to Fri","time":"9–5","schema":"Tu-Fr 09:00-17:00"}`; `photos` takes
-`{"file":"bella.jpg","alt":"..."}` with the file in `assets/`. Use genuine customer photos, with the owner's permission.
+`{"file":"bella.jpg","alt":"...","name":"Bella"}` with the file in `assets/`. Use genuine customer photos, with the owner's permission.
 `assets/sample-pup.jpg` is an AI-made or AI-edited stand-in and is dropped as soon as `photos` is filled in.

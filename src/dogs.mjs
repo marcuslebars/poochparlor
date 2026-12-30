@@ -103,5 +103,15 @@ scottie:{w:150,h:120,bow:[56,62,.85],s:
   k('M40 22 L42 2 L52 16 L60 4 L62 26 C70 40 66 56 54 60 C46 62 42 60 38 58 L34 72 L28 62 L22 72 L18 62 L10 66 C8 54 8 46 14 40 C22 36 30 34 40 22Z')+
   `<circle class="w" cx="40" cy="34" r="2.800"/><path class="wl" d="M36 46 L30 58 M28 46 L22 58 M46 48 L42 56 M66 84 l-2 9 M76 80 l-1 9 M88 81 l-1 9 M100 80 l0 9 M112 79 l1 9 M123 82 l1 9 M82 56 l5 1 M98 54 l5 0"/>`+'<ellipse class="k" cx="11" cy="43" rx="5" ry="4"/>'},
 };
+const D=dogs.doodle.s;
+const trimmed=sit(`<path class="l" d="${cloud(35,48,9,19,14,1.12)}"/><path class="l" d="${cloud(85,48,9,19,14,1.12)}"/><path class="l" d="${cloud(60,42,25,29,26,1.07)}"/><path class="l" d="${cloud(60,61,14,12,16,1.1)}"/>`+eyes(42,11,3.600)+nose(56,6)+mouth(61,8)+n('M50 24 q4 -4 8 0 M62 22 q4 -4 8 0 M56 32 q4 -4 8 0'),{chest:n('M50 98 q4 -4 8 0 M62 100 q4 -4 8 0 M56 110 q4 -4 8 0')});
+const spark=(x,y,r)=>`<path class="bow" d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z"/>`;
+// The visit in five drawings. Labels follow the full groom inclusions on the price list.
+export const visit=[
+ {t:'In they come',d:'Muddy, shaggy or just overdue.',s:D+n('M30 18 l-9 -8 M42 8 l-4 -11 M60 4 l1 -12 M78 8 l6 -10 M90 18 l10 -7 M18 48 l-10 -3 M102 50 l10 -5 M18 104 l-11 -6 M14 124 l-11 2 M103 104 l11 -7 M106 122 l9 3 M26 74 l-9 5 M94 76 l9 4')+k('M40 92 q6 -4 9 2 q-5 5 -9 -2Z M80 116 q7 -2 8 4 q-7 3 -8 -4Z M30 116 q5 -3 7 2 q-5 4 -7 -2Z')},
+ {t:'Bath',d:'Suds from nose to tail.',s:D+[[34,88,9],[50,82,11],[68,84,10],[84,90,9],[26,104,8],[94,106,8],[42,100,7],[78,102,7],[60,98,8],[60,2,10],[48,8,7],[73,8,8],[14,82,4],[108,86,5],[104,70,3],[12,66,3]].map(([x,y,r])=>`<circle class="l" cx="${x}" cy="${y}" r="${r}"/>`).join('')},
+ {t:'Dry and brush',d:'Blow dried, with loose coat brushed out.',s:D+n('M-2 24 C8 18 12 30 22 24 M-4 38 C6 32 10 44 20 38 M-2 92 C6 86 10 98 18 92 M-4 108 C4 102 8 114 16 108')+'<g transform="translate(98 96) rotate(28)">'+k('M-5 14 h10 v26 q0 6 -5 6 q-5 0 -5 -6Z')+l('M-11 -14 h22 q4 0 4 4 v20 q0 5 -5 5 h-20 q-5 0 -5 -5 v-20 q0 -4 4 -4Z')+n('M-9 -7 h.1 M-3 -7 h.1 M3 -7 h.1 M9 -7 h.1 M-9 0 h.1 M-3 0 h.1 M3 0 h.1 M9 0 h.1 M-9 7 h.1 M-3 7 h.1 M3 7 h.1 M9 7 h.1')+'</g>'},
+ {t:'Clip and style',d:'A full body clip, styled to suit.',s:trimmed+'<g transform="translate(112 94) rotate(-64)">'+l('M-3 0 L-9 -34 Q-3 -30 1 -2Z M3 0 L9 -34 Q3 -30 -1 -2Z')+'<circle class="l" cx="-7" cy="13" r="7"/><circle class="l" cx="7" cy="13" r="7"/>'+k('M-2 -1 h4 v4 h-4Z')+'</g>'},
+ {t:'Finishing touches',d:'Nails, ears and a little cologne.',bow:[60,82,1],s:trimmed+spark(18,14,11)+spark(104,24,8)+spark(108,96,7)}];
 export const bow='<path d="M0 0C-6-9-18-13-22-9C-25-3-25 5-22 10C-17 13-6 8 0 1C6 8 17 13 22 10C25 5 25-3 22-9C18-13 6-9 0 0Z"/><path class="bd" d="M-7-1C-11-4-15-5-18-5M-7 2C-11 4-15 6-18 6M7-1C11-4 15-5 18-5M7 2C11 4 15 6 18 6"/><rect x="-5" y="-6" width="10" height="12" rx="3.500"/>';
 export const box=(d)=>d.w?`-4 -4 ${d.w+4} ${d.h+6}`:'0 -14 122 184';
