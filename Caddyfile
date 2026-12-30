@@ -1,0 +1,25 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	@www host www.poochparlor.ca
+	redir @www https://poochparlor.ca{uri} 301
+	@html path_regexp page ^/(.+)\.html$
+	redir @html /{re.page.1} 301
+	@fonts path *.woff2 *.jpg *.webp
+	header @fonts Cache-Control "public, max-age=2592000"
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	try_files {path} {path}.html
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

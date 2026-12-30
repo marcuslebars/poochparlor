@@ -1,0 +1,15 @@
+# Pooch Parlor (poochparlor.ca)
+
+Static site with no dependencies. Railway builds the `Dockerfile` and serves it with Caddy.
+
+- `site.config.json`: town, phone, hours, address, booking link, story, photos. `null` shows as a yellow placeholder.
+- `src/prices.mjs`: the price list. Pages, estimator and structured data all read it.
+- `src/dogs.mjs`: original dog illustrations.
+- `npm run build` writes the draft site to `dist/` (hidden from search engines).
+- `npm run build:launch` writes the live version and refuses while required details are missing.
+
+To launch: fill in `site.config.json`, then set `LAUNCH=true` on the Railway service and redeploy.
+
+Formats: `hours` takes `{"days":"Tue to Fri","time":"9–5","schema":"Tu-Fr 09:00-17:00"}`; `photos` takes
+`{"file":"bella.jpg","alt":"..."}` with the file in `assets/`. Use genuine customer photos, with the owner's permission.
+`assets/sample-pup.jpg` is an AI-made or AI-edited stand-in and is dropped as soon as `photos` is filled in.
