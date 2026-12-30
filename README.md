@@ -12,8 +12,7 @@ Static site with no dependencies. Railway builds the `Dockerfile` and serves it 
 To launch: fill in `site.config.json`, then set `LAUNCH=true` on the Railway service and redeploy.
 
 Formats: `hours` takes `{"days":"Tue to Fri","time":"9–5","schema":"Tu-Fr 09:00-17:00"}`; `photos` takes
-`{"file":"bella.jpg","alt":"...","name":"Bella"}` with the file in `assets/`. Use genuine customer photos, with the owner's permission.
-`assets/sample-pup.jpg` is an AI-made or AI-edited stand-in and is dropped as soon as `photos` is filled in.
+`{"file":"dogs/bella.webp","alt":"...","name":"Bella","big":true}` with the file in `assets/`. Crop to 0.91:1 (640x703, or 1100x1209 for `big`) and strip metadata. Two `big` plus eight others fills the grid evenly. Use genuine customer photos, with the owner's permission.
 
 ## Logo
 `assets/logo.svg` and `assets/icon.svg` are the client's artwork, recoloured from red to baby blue at her request (the red originals are in git history at d2c85fd). `logo-wide*.svg` are the same artwork laid out sideways for the header (the phone one drops the tagline). `icon-96.png`, `apple-touch-icon.png`, `logo.png` and `share.png` are rendered from them. If the logo changes, regenerate all of these.
