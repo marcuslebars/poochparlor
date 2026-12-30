@@ -1,9 +1,13 @@
 {
   "name": "Pooch Parlor",
   "url": "https://poochparlor.ca",
-  "town": null,
+  "town": "Midland",
   "region": "ON",
-  "areas": [],
+  "areas": [
+    "Penetanguishene",
+    "Tiny",
+    "Tay"
+  ],
   "street": null,
   "postalCode": null,
   "showAddress": true,

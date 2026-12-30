@@ -4,6 +4,7 @@
 import {readFileSync as rd,writeFileSync as wr,mkdirSync,rmSync,cpSync} from 'node:fs';
 import {dogs,bow,box} from './src/dogs.mjs';
 import {sizes,included,single,addons,flea,money} from './src/prices.mjs';
+import {areas} from './src/areas.mjs';
 const c=JSON.parse(rd('site.config.json','utf8')), launch=process.argv.includes('--launch'), preview=process.argv.includes('--preview');
 const need=['town','phone','about'].filter(k=>!c[k]).concat(c.hours.length?[]:['hours'],c.photos.length<3?['photos (3 or more genuine ones)']:[],c.showAddress&&!c.street?['street, or showAddress: false']:[],c.areas.length?[]:['areas']);
 if(launch&&need.length){console.error('Not ready to launch. Missing in site.config.json:\n - '+need.join('\n - '));process.exit(1)}
@@ -11,10 +12,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt()};`);
 const v=(x,label)=>x?esc(x):`<mark class="todo">${label}</mark>`;
 const town=v(c.town,'Town'), inTown=c.town?` in ${c.town}`:'';
 const L=preview?{home:'#home',est:'#estimate',full:'#full-groom',tidy:'#tidy-up',services:'#services',contact:'#contact'}:{home:'/',est:'/#estimate',full:'/full-groom',tidy:'/tidy-up',services:'/services',contact:'/contact'};
+const areaL=a=>(preview?'#':'/')+a.slug;
+const areaLinks=(t='name')=>areas.map(a=>`<a href="${areaL(a)}">${a[t]}</a>`);
 const book=c.bookingUrl?esc(c.bookingUrl):L.contact;
 const bowSvg=`<svg viewBox="-26 -14 52 28" aria-hidden="true"><g class="bow">${bow}</g></svg>`;
 const bowAt=([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s*.85})"><g class="bow">${bow}</g></g>`;
-const art=(k,extra='',attrs='')=>`<svg viewBox="${box(dogs[k])}" aria-hidden="true" ${attrs}>${dogs[k].s}${extra}${bowAt(dogs[k].bow)}</svg>`;
+const art=(k,extra='',attrs='')=>`<svg viewBox="${box(dogs[k])}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" ${attrs}>${dogs[k].s}${extra}${bowAt(dogs[k].bow)}</svg>`;
 const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(dogs).map(([k,d])=>`<symbol id="d-${k}" viewBox="${box(d)}" overflow="visible">${d.s}</symbol>`).join('')}</defs></svg>`;
 const pup=(k,on)=>{const [,,w,h]=box(dogs[k]).split(' ');return `<button type="button" tabindex="-1" class="pup ${k}${dogs[k].w?' side':''}${on?' on':''}"><svg viewBox="${box(dogs[k])}" style="aspect-ratio:${w}/${h}"><use href="#d-${k}" x="${box(dogs[k]).split(' ')[0]}" y="${box(dogs[k]).split(' ')[1]}" width="${w}" height="${h}"/>${bowAt(dogs[k].bow)}</svg></button>`};
 const K=Object.keys(dogs), row=(o,n,on=[])=>`<div class="row">${Array.from({length:n},(_,i)=>pup(K[(i*4+o)%K.length],on.includes(i))).join('')}</div>`;
@@ -47,7 +50,7 @@ ${estimator}
 <div class="two"><div class="menu"><h3>Full groom</h3>${sizeList('full')}<a class="more" href="${L.full}">What’s in a full groom</a></div><div class="menu"><h3>Tidy up</h3>${sizeList('tidy')}<a class="more" href="${L.tidy}">What’s in a tidy up</a></div></div>${caveat}
 <p style="margin-top:28px">Only need nails, ears or a de-shed? <a href="${L.services}">See single services and add-ons</a>.</p></div></section>
 <section class="band black"><div class="wrap"><h2>Fresh off the table</h2><p style="margin-top:14px">Dogs groomed at Pooch Parlor.</p><div class="regs">${photos}</div></div></section>
-<section class="band"><div class="wrap two"><div><h2>Meet your groomer</h2><p style="margin-top:18px">${v(c.about,'Her story in her own words: name, years grooming, training, and the dogs she’s best with')}</p></div><div><h2>Where to find us</h2><p style="margin:18px 0 22px">Pooch Parlor grooms dogs from ${town}${c.areas.length?', '+c.areas.map(esc).join(', '):' and <mark class="todo">nearby towns</mark>'}.</p><a class="btn" href="${L.contact}">Hours and contact</a></div></div></section>`},
+<section class="band"><div class="wrap two"><div><h2>Meet your groomer</h2><p style="margin-top:18px">${v(c.about,'Her story in her own words: name, years grooming, training, and the dogs she’s best with')}</p></div><div><h2>Where to find us</h2><p style="margin:18px 0 22px">Pooch Parlor grooms dogs from ${town}, ${areaLinks().join(', ')} and the surrounding areas.</p><a class="btn" href="${L.contact}">Hours and contact</a></div></div></section>`},
 'full-groom':{path:'/full-groom',title:`Full Dog Groom${inTown} | Pooch Parlor`,desc:`Full dog grooming${inTown}: bath, blow dry, de-shedding, full body clip and style, nails and ears. $65–75 for small dogs to $95–105 for extra large.`,service:['Full groom','full'],html:
 top('Full groom','The whole works: bathed, dried, brushed out, then clipped and styled from nose to tail.','poodle')+
 `<section class="band"><div class="wrap two"><div><h2 style="margin-bottom:24px">What’s included</h2>${ticks('full')}</div><div><h2 style="margin-bottom:24px">Price by size</h2><div class="menu">${sizeList('full')}</div></div></div><div class="wrap">${caveat}</div></section>
@@ -66,10 +69,16 @@ contact:{path:'/contact',title:`Contact and Hours | Pooch Parlor${inTown}`,desc:
 `<section class="band pagewrap" style="border-bottom:2px solid #111"><div class="wrap page"><div><h1>Book a groom</h1><p>Tell us your dog’s name, breed and weight, and which service you’d like. If there’s matting, fleas or nerves, mention that too so we can set aside enough time.</p>${c.phone?`<a class="btn red" href="tel:${esc(c.phone)}">Call ${esc(c.phone)}</a>`:`<span class="btn red">Call ${v('', 'phone number')}</span>`}</div>${art('doodle')}</div></section>
 <section class="band"><div class="wrap two"><div><h2>Contact</h2><dl><dt>Phone${c.acceptsTexts?' or text':''}</dt><dd>${v(c.phone,'Phone number')}</dd><dt>Email</dt><dd>${v(c.email,'Email address')}</dd><dt>Location</dt><dd>${c.showAddress?v(c.street,'Street address')+', ':''}${town}, ${esc(c.region)}</dd></dl></div><div><h2>Hours</h2>${c.hours.length?`<ul style="margin-top:22px">${c.hours.map(h=>`<li class="pr"><span>${esc(h.days)}</span><b>${esc(h.time)}</b></li>`).join('')}</ul>`:`<p style="margin-top:22px">${v('','Opening hours, matching her Google profile')}</p>`}<p style="margin-top:28px">Want a price first? <a href="${L.est}">Use the estimator</a>.</p></div></div></section>`}};
 
+const pick=([id,name,why])=>pr(id==='full'||id==='tidy'?`<a href="${L[id]}">${name}</a>`:name,id==='full'||id==='tidy'?[sizes[0][id][0],sizes.at(-1)[id][1]]:single.find(x=>x.id===id).p,why);
+for(const a of areas)pages[a.slug]={path:'/'+a.slug,title:a.title,desc:a.desc,area:a.name,html:
+top(a.h1,a.intro,a.dog)+`<section class="band"><div class="wrap two"><div><h2>${a.h2}</h2>${a.body.map(p=>`<p style="margin-top:18px">${p}</p>`).join('')}</div><div><h3 style="margin-bottom:14px">What we’d suggest</h3><ul class="menu">${a.picks.map(pick).join('')}</ul></div></div></section>
+<section class="band" style="background:var(--grey)"><div class="wrap two"><h2>${a.factsTitle}</h2><div><ul class="ticks">${a.facts.map(x=>`<li>${bowSvg}${x}</li>`).join('')}</ul><p style="margin-top:18px">Rules change, so check the <a href="${a.link[0]}">${a.link[1]}</a>.</p></div></div></section>
+<section class="band"><div class="wrap two"><div><h2>Full groom or tidy up?</h2><p style="margin-top:18px">Both include the bath, blow dry, brush-out, nails and ears. A <a href="${L.full}">full groom</a> adds a clip and style all over, from $${sizes[0].full[0]}. A <a href="${L.tidy}">tidy up</a> trims the face and sanitary areas only, from $${sizes[0].tidy[0]}.</p></div><div><h2>Also nearby</h2><p style="margin-top:18px">Pooch Parlor is in <a href="${L.home}">${town}</a> and also grooms dogs from ${areas.filter(b=>b!==a).map(b=>`<a href="${areaL(b)}">${b.short}</a>`).join(' and ')}.</p></div></div></section>`+cta(`Coming from ${a.short}?`,'Work out your range first, or get in touch and we’ll find a time.')};
+
 const biz={'@type':'LocalBusiness','@id':c.url+'/#business',name:c.name,url:c.url+'/',description:'Dog grooming',priceRange:'$10–$105',currenciesAccepted:'CAD',
  ...(c.phone&&{telephone:c.phone}),...(c.email&&{email:c.email}),...(c.town&&{address:{'@type':'PostalAddress',...(c.showAddress&&c.street&&{streetAddress:c.street,postalCode:c.postalCode||undefined}),addressLocality:c.town,addressRegion:c.region,addressCountry:'CA'},areaServed:[c.town,...c.areas]}),
  ...(c.hours.some(h=>h.schema)&&{openingHours:c.hours.map(h=>h.schema).filter(Boolean)}),...([c.googleProfile,c.instagram,c.facebook].some(Boolean)&&{sameAs:[c.googleProfile,c.instagram,c.facebook].filter(Boolean)})};
-const ld=p=>JSON.stringify({'@context':'https://schema.org','@graph':[biz,...(p.service?[{'@type':'Service',name:p.service[0],serviceType:'Dog grooming',url:c.url+p.path,provider:{'@id':c.url+'/#business'},...(c.town&&{areaServed:c.town}),offers:sizes.map(s=>({'@type':'Offer',name:`${p.service[0]}, ${s.name} (${s.lbs})`,priceSpecification:{'@type':'PriceSpecification',minPrice:s[p.service[1]][0],maxPrice:s[p.service[1]][1],priceCurrency:'CAD'}}))}]:[])]}).replace(/</g,'\\u003c');
+const ld=p=>JSON.stringify({'@context':'https://schema.org','@graph':[biz,...(p.area?[{'@type':'Service',name:`Dog grooming for ${p.area}`,serviceType:'Dog grooming',url:c.url+p.path,provider:{'@id':c.url+'/#business'},areaServed:{'@type':'AdministrativeArea',name:`${p.area}, Ontario`}}]:[]),...(p.service?[{'@type':'Service',name:p.service[0],serviceType:'Dog grooming',url:c.url+p.path,provider:{'@id':c.url+'/#business'},...(c.town&&{areaServed:c.town}),offers:sizes.map(s=>({'@type':'Offer',name:`${p.service[0]}, ${s.name} (${s.lbs})`,priceSpecification:{'@type':'PriceSpecification',minPrice:s[p.service[1]][0],maxPrice:s[p.service[1]][1],priceCurrency:'CAD'}}))}]:[])]}).replace(/</g,'\\u003c');
 const nav=cur=>[['full-groom',L.full,'Full groom'],['tidy-up',L.tidy,'Tidy up'],['services',L.services,'Single services'],['contact',L.contact,'Contact']].map(([k,h,t])=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('');
 const shell=(head,cur,main)=>`<!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -77,7 +86,7 @@ ${head}</head><body><a class="skip" href="#main">Skip to content</a>${defs}
 ${launch?'':'<div class="draft"><p>Draft. Yellow marks details still needed from the owner.</p></div>'}
 <header><div class="wrap"><a class="logo" href="${L.home}">${bowSvg}Pooch Parlor</a><nav aria-label="Main">${nav(cur)}</nav><a class="btn" href="${book}">Book</a></div></header>
 ${main}
-<footer><div class="wallstrip" aria-hidden="true">${row(1,17,[4,8,13])}</div><div class="band"><div><b>Pooch Parlor</b><br>Dog grooming in ${town}, ${esc(c.region)}</div><div>${nav('')}</div></div></footer>
+<footer><div class="wallstrip" aria-hidden="true">${row(1,17,[4,8,13])}</div><div class="band"><div><b>Pooch Parlor</b><br>Dog grooming in ${town}, ${esc(c.region)}<br>Also serving ${areaLinks('short').join('')}</div><div>${nav('')}</div></div></footer>
 `;
 const css=rd('src/styles.css','utf8'), js=rd('src/app.js','utf8'), out=preview?'preview':'dist';
 rmSync(out,{recursive:true,force:true});mkdirSync(out);

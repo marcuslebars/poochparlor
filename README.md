@@ -4,6 +4,7 @@ Static site with no dependencies. Railway builds the `Dockerfile` and serves it 
 
 - `site.config.json`: town, phone, hours, address, booking link, story, photos. `null` shows as a yellow placeholder.
 - `src/prices.mjs`: the price list. Pages, estimator and structured data all read it.
+- `src/areas.mjs`: the service area pages. Local dog rules in here need a recheck each spring.
 - `src/dogs.mjs`: original dog illustrations.
 - `npm run build` writes the draft site to `dist/` (hidden from search engines).
 - `npm run build:launch` writes the live version and refuses while required details are missing.
