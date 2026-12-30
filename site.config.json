@@ -1,17 +1,18 @@
 {
   "name": "Pooch Parlor",
   "url": "https://poochparlor.ca",
-  "town": "Midland",
+  "town": "Tiny Township",
   "locality": "Tiny",
   "region": "ON",
   "areas": [
+    "Midland",
     "Penetanguishene",
-    "Tiny",
     "Tay"
   ],
   "street": "109 Timcourt Drive",
   "postalCode": null,
   "showAddress": true,
+  "addressConfirmed": false,
   "phone": "705-543-9849",
   "acceptsTexts": null,
   "email": "poochparlor10@gmail.com",

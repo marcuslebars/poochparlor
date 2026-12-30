@@ -17,7 +17,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:600 17px/1.2 Instrument,sans-serif;text-decoration:none;border-radius:99px;cursor:pointer}
 .btn:hover{background:#fff;color:var(--ink)}.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{background:#fff;color:var(--red);border-color:#fff}
 .todo{background:#ffe45c;color:#111;padding:0 .25em;border-radius:3px;font-style:normal}h1 .todo{background:linear-gradient(#ffe45c,#ffe45c) 0 60%/100% 74% no-repeat}
-.draft{background:#ffe45c;padding:9px max(5vw,20px);font-size:15px;text-align:center}.draft p{margin:auto}
+.draft{background:#ffe45c;padding:9px max(5vw,20px);font-size:15px;text-align:center}.draft p{margin:auto;max-width:none}
 
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink);padding:0 max(5vw,20px)}
 header .wrap{display:flex;align-items:center;gap:26px;min-height:68px}
@@ -68,7 +68,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .black{background:var(--ink);color:#fff}
 .regs{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:36px}
 .regs figure{margin:0;position:relative;overflow:hidden;background:#fff;color:#111;display:grid;place-items:end center;min-height:250px}.regs figure:first-child{grid-row:span 2}
-.regs img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;position:absolute;inset:0}.regs figcaption{position:absolute;left:12px;top:12px;font-size:15px;background:#ffe45c;padding:3px 9px;border-radius:3px;max-width:calc(100% - 24px)}
+.regs img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;position:absolute;inset:0}.regs figcaption{line-height:1.35;position:absolute;left:12px;top:12px;font-size:15px;background:#ffe45c;padding:3px 9px;border-radius:3px;max-width:calc(100% - 24px)}
 .regs figure svg{height:190px;margin-top:50px}
 .page{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:0}.page>div{padding-bottom:clamp(40px,6vw,76px)}.page p{margin:18px 0 26px;font-size:19px}.page>svg{height:clamp(230px,32vw,380px);width:100%;margin-bottom:-6px;overflow:visible}
 .pagewrap{padding-top:clamp(36px,5vw,70px);padding-bottom:0}
