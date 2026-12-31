@@ -8,11 +8,14 @@ export const included={
  full:['Bath','Blow dry','Brush and de-shedding','Full body clip and style','Nail trim or grind','Ear clean, plucked if needed','Cologne finish'],
  tidy:['Bath','Blow dry','Brush and de-shedding','Face and sanitary trim','Nail trim or grind','Ear clean, plucked if needed','Cologne finish']};
 export const single=[
- {id:'nails',name:'Nail trim',p:[15,20]},{id:'grind',name:'Nail trim and grind',p:[25,25]},{id:'polish',name:'Nail painting',p:[10,10]},
- {id:'eyes',name:'Eye and mouth clean',p:[15,15]},{id:'shed',name:'De-shedding',p:[20,30]},{id:'mats',name:'Mat removal',p:[20,45]},
- {id:'ears',name:'Ear cleaning',p:[10,10]},{id:'pluck',name:'Ear plucking',p:[10,10]},{id:'teeth',name:'Teeth brushing',p:[15,15]},
- {id:'gland',name:'Anal gland expression',p:[15,15]},{id:'medicated',name:'Medicated bath',p:[20,35]},
- {id:'shampoo',name:'Specialty shampoo',p:[5,10],note:'Oatmeal, whitening or antifungal/antibacterial'}];
+ {id:'nails',name:'Nail trim',d:'Clipped back to a comfortable length.',p:[15,20]},{id:'grind',name:'Nail trim and grind',d:'Clipped, then ground smooth so there are no sharp edges.',p:[25,25]},{id:'polish',name:'Nail painting',d:'A coat of colour on each nail.',p:[10,10]},
+ {id:'eyes',name:'Eye and mouth clean',d:'The fur around the eyes and mouth, cleaned up.',p:[15,15]},{id:'shed',name:'De-shedding',d:'Loose undercoat brushed out, so less of it lands on your floor.',p:[20,30]},{id:'mats',name:'Mat removal',d:'Knots worked out or clipped away. Heavier matting costs more.',p:[20,45]},
+ {id:'ears',name:'Ear cleaning',d:'Dirt and wax cleaned out of the ears.',p:[10,10]},{id:'pluck',name:'Ear plucking',d:'Extra hair removed from inside the ears, for dogs that grow it.',p:[10,10]},{id:'teeth',name:'Teeth brushing',d:'A brush between visits to the vet, not a replacement for a dental cleaning.',p:[15,15]},
+ {id:'gland',name:'Anal gland expression',d:'For dogs who can’t empty them on their own. Scooting is a common sign.',p:[15,15]},{id:'medicated',name:'Medicated bath',d:'A bath with medicated shampoo, for irritated skin.',p:[20,35]},
+ {id:'shampoo',name:'Specialty shampoo',p:[5,10],note:'Oatmeal, whitening or antifungal/antibacterial',d:'Oatmeal, whitening or antifungal/antibacterial.'}];
+// How the single services are grouped on the services page, and what a full groom or tidy up already covers.
+export const groups=[['Nails',['nails','grind','polish']],['Coat and skin',['shed','mats','shampoo','medicated']],['Eyes and ears',['eyes','ears','pluck']],['Hygiene',['teeth','gland']]];
+export const covered=['nails','grind','shed','ears','pluck'];
 export const addons=[
  {id:'polish',name:'Nail painting',p:[5,5]},{id:'teeth',name:'Teeth brushing',p:[10,10]},{id:'gland',name:'Anal gland expression',p:[10,10]},
  {id:'shampoo',name:'Specialty shampoo',p:[5,5],note:'Oatmeal, whitening or antifungal/antibacterial'}];

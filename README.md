@@ -20,3 +20,6 @@ Formats: `hours` takes `{"days":"Tue to Fri","time":"9–5","schema":"Tu-Fr 09:0
 ## Colours
 Navy `#1e2d4c`; `--sky` is the baby blue of her business card, for panels; `--blue` is one step deeper in the same hue so bows, buttons and the logo show on white. Blue never carries white text.
 `about` is a list of paragraphs in Hannah's words; `groomerPhoto` is a file name in `assets/`.
+
+## Services page
+`/services` holds every service, what's in it and its price, with the price calculator at the bottom (its only home). Single-service descriptions, their groups and what a groom already covers are in `src/prices.mjs`.
