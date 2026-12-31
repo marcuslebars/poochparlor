@@ -23,3 +23,6 @@ Navy `#1e2d4c`; `--sky` is the baby blue of her business card, for panels; `--bl
 
 ## Services page
 `/services` holds every service, what's in it and its price, with the price calculator at the bottom (its only home). Single-service descriptions, their groups and what a groom already covers are in `src/prices.mjs`.
+
+## Dog photos
+The dogs are cut from Hannah's real photos; the room behind them (wallpaper, table, floor) is a composite. The untouched crops are in git history at 30f30fe. Photos are cached for a month, so give a changed photo a new file name.
